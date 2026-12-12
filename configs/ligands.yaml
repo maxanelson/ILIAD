@@ -1,0 +1,8 @@
+status: candidate_panel
+# Shared signaling-ligand transfer panel with encoding genes and known aliases.
+transfer_candidates:
+  PD-L2: {gene: PDCD1LG2, aliases: [PD-L2, CD273, B7-DC, PDCD1LG2]}
+  CD86: {gene: CD86, aliases: [CD86, B7-2]}
+  VCAM1: {gene: VCAM1, aliases: [VCAM1, CD106]}
+  ICAM1: {gene: ICAM1, aliases: [ICAM1, CD54]}
+  CD23: {gene: FCER2, aliases: [CD23, FCER2]}

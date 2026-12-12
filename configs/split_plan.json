@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "status": "prepared",
+  "training": {
+    "dataset": "spatial_cite",
+    "sections": ["liu_tonsil"]
+  },
+  "external_evaluation": {
+    "dataset": "sprox",
+    "donor_groups": {
+      "sprox_donor_1": ["A1", "B1"],
+      "sprox_donor_2": ["D1"]
+    },
+    "use_protein_labels_for_fit_or_calibration": false
+  },
+  "cross_validation": {
+    "strategy": "buffered_2d_spatial_blocks",
+    "n_folds": 5,
+    "random_seed": 42,
+    "block_size_um": 500,
+    "buffer_um": 150,
+    "coordinate_assumption": "50 um center-to-center pitch (25 um channel width + 25 um wall; 50 x 50 um = 2.5 mm)"
+  },
+  "sensitivity_splits": {
+    "2d_300um": {
+      "strategy": "buffered_2d_spatial_blocks",
+      "n_folds": 5,
+      "random_seed": 42,
+      "block_size_um": 300,
+      "buffer_um": 75,
+      "manifest_path": "data/processed/splits/spatial_cv_2d_300um.json"
+    },
+    "strips_500um": {
+      "strategy": "contiguous_x_block_bands",
+      "n_folds": 5,
+      "random_seed": 42,
+      "block_size_um": 500,
+      "buffer_um": 200,
+      "manifest_path": "data/processed/splits/spatial_cv_strips_500um.json"
+    }
+  },
+  "spot_id_fields": ["dataset", "section", "source_spot_id"],
+  "manifest_path": "data/processed/splits/spatial_cv.json"
+}

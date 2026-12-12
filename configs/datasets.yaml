@@ -1,0 +1,29 @@
+spatial_cite:
+  accession: GSE213264
+  archive: GSE213264_RAW.tar
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213264/suppl/GSE213264_RAW.tar
+  section: liu_tonsil
+  rna_sample: GSM6578062
+  protein_sample: GSM6578071
+  # 25 um microchannel width + 25 um PDMS wall = 50 um center-to-center pitch (50 x 50 um = 2.5 mm).
+  spot_pitch_um: 50
+sprox:
+  accession: GSE304749
+  archive: GSE304749_RAW.tar
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE304nnn/GSE304749/suppl/GSE304749_RAW.tar
+  pla_probes:
+    # Verified in GSE304749_RAW.tar: A1, B1, and D1 share the identical left-probe _B swap signature
+    # (VCAM1_B, CD29_B, and LFA1_B each pair with ~45 right-hand probes across all three sections).
+    left_probe_corrections:
+      VCAM1_B: CD40_A
+      CD29_B: CD279_A
+      LFA1_B: CD11a_A
+    excluded_probes: [HLADPRQ]
+  sections:
+    A1: {donor_group: sprox_donor_1, rna_sample: GSM9156293, pla_sample: GSM9156300}
+    B1: {donor_group: sprox_donor_1, rna_sample: GSM9156294, pla_sample: GSM9156303}
+    D1: {donor_group: sprox_donor_2, rna_sample: GSM9156297, pla_sample: GSM9156305}
+qc:
+  min_rna_umis: null
+  min_detected_genes: null
+  min_protein_umis: null

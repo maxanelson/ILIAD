@@ -1,0 +1,179 @@
+{
+  "run_id": "2026-12-09_19-39-58_sanity_checks",
+  "script": "scripts/06_sanity_checks.py",
+  "started_at": "2026-12-09T19:27:40-05:00",
+  "finished_at": "2026-12-09T19:39:58-05:00",
+  "duration_seconds": 738.19,
+  "python_version": "3.11.14",
+  "package_versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0"
+  },
+  "seed": 42,
+  "inputs": [
+    {
+      "path": "configs/datasets.yaml",
+      "sha256_short": "a6052c0f"
+    },
+    {
+      "path": "configs/experiments.yaml",
+      "sha256_short": "d15bfa2e"
+    },
+    {
+      "path": "data/processed/splits/spatial_cv.json",
+      "sha256_short": "6ba3cf2a"
+    },
+    {
+      "path": "data/processed/deconvolution/spatial_cite_mixtures.csv",
+      "sha256_short": "b92d6710"
+    },
+    {
+      "path": "data/processed/spatial_cite/spot_qc.csv",
+      "sha256_short": "e297dbd6"
+    },
+    {
+      "path": "data/processed/rna/spatial_cite_spots.txt",
+      "sha256_short": "98097166"
+    },
+    {
+      "path": "data/processed/rna/spatial_cite_counts.npz",
+      "sha256_short": "e8df0a17"
+    },
+    {
+      "path": "data/processed/rna/gene_mapping.csv",
+      "sha256_short": "95773448"
+    },
+    {
+      "path": "data/processed/baseline/oof_predictions.csv",
+      "sha256_short": "3a4d51df"
+    },
+    {
+      "path": "data/processed/phase3/M1_elastic_net_oof_predictions.csv",
+      "sha256_short": "8c6df5b9"
+    },
+    {
+      "path": "data/raw/GSE213264_RAW.tar",
+      "sha256_short": "468b47cf"
+    },
+    {
+      "path": "data/raw/GSE304749_RAW.tar",
+      "sha256_short": "25e18f9d"
+    },
+    {
+      "path": "data/processed/phase4/sprox_A1_zero_shot_predictions.csv",
+      "sha256_short": "a62780a0"
+    },
+    {
+      "path": "data/processed/rna/sprox_A1_spots.txt",
+      "sha256_short": "e4b7c3ae"
+    },
+    {
+      "path": "data/processed/deconvolution/sprox_A1_mixtures.csv",
+      "sha256_short": "7d6a0ede"
+    },
+    {
+      "path": "data/processed/rna/sprox_A1_counts.npz",
+      "sha256_short": "85a97209"
+    },
+    {
+      "path": "data/processed/phase4/sprox_B1_zero_shot_predictions.csv",
+      "sha256_short": "049b35e6"
+    },
+    {
+      "path": "data/processed/rna/sprox_B1_spots.txt",
+      "sha256_short": "485befc1"
+    },
+    {
+      "path": "data/processed/deconvolution/sprox_B1_mixtures.csv",
+      "sha256_short": "0661801d"
+    },
+    {
+      "path": "data/processed/rna/sprox_B1_counts.npz",
+      "sha256_short": "e7b01b60"
+    },
+    {
+      "path": "data/processed/phase4/sprox_D1_zero_shot_predictions.csv",
+      "sha256_short": "512829ce"
+    },
+    {
+      "path": "data/processed/rna/sprox_D1_spots.txt",
+      "sha256_short": "3edda32a"
+    },
+    {
+      "path": "data/processed/deconvolution/sprox_D1_mixtures.csv",
+      "sha256_short": "26dee412"
+    },
+    {
+      "path": "data/processed/rna/sprox_D1_counts.npz",
+      "sha256_short": "de6060f7"
+    }
+  ],
+  "parameters": {
+    "n_bootstrap": 2000,
+    "bootstrap_units": "Spatial-CITE 25 primary 500um tiles; Sprox-seq 5x5 array-coordinate grid",
+    "aim1_split": "primary_2d_500um",
+    "target_transform": "log1p_cp10k",
+    "lineage_adt_8": [
+      "CD3.CTCATTGTAACTCCT",
+      "CD4.TGTTCCCGCTCAACT",
+      "IgD.CAGTCTCCGTAGAGT",
+      "CD10.CAGCCATTCATTAGG",
+      "CD38.TGTACCCGCTTGTGA",
+      "CD21.AACCTAGTAGTTCGG",
+      "CD324..E.Cadherin..ATCCTTCTCCCTTTC",
+      "CD326..Ep.CAM..TTCCGAGCAAGTATC"
+    ],
+    "lineage_adt_18": [
+      "CD3.CTCATTGTAACTCCT",
+      "CD4.TGTTCCCGCTCAACT",
+      "CD8.GCGCAACTTGATGAT",
+      "CD19.CTGGGCAATTACTCG",
+      "CD20.TTCTGGGTCCCTAGA",
+      "IgD.CAGTCTCCGTAGAGT",
+      "IgM.TAGCGAGCCCGTATA",
+      "CD10.CAGCCATTCATTAGG",
+      "CD38.TGTACCCGCTTGTGA",
+      "CD138..Syndecan.1..GTATAGACCAAAGCC",
+      "CD21.AACCTAGTAGTTCGG",
+      "CD35.ACTTCCGTCGATCTT",
+      "CD14.TCTCAGACCTCCGTA",
+      "CD163.GCTTCTCCTTCCTTA",
+      "CD11c.TACGCCTATAACTTG",
+      "CD56.TCCTTTCCTGATAGG",
+      "CD324..E.Cadherin..ATCCTTCTCCCTTTC",
+      "CD326..Ep.CAM..TTCCGAGCAAGTATC"
+    ],
+    "rna_pc_controls": [
+      10,
+      20
+    ]
+  },
+  "outputs": [
+    {
+      "path": "results/tables/04_sanity_checks/single_celltype_baselines.csv",
+      "rows": 72
+    },
+    {
+      "path": "results/tables/04_sanity_checks/cis_mrna_detection.csv",
+      "rows": 20
+    },
+    {
+      "path": "results/tables/04_sanity_checks/proximity_pair_share.csv",
+      "rows": 15
+    },
+    {
+      "path": "results/tables/04_sanity_checks/aim1_composition_controls.csv",
+      "rows": 50
+    },
+    {
+      "path": "results/tables/04_sanity_checks/aim1_composition_control_deltas.csv",
+      "rows": 40
+    },
+    {
+      "path": "results/tables/04_sanity_checks/aim2_stronger_b0_transfer.csv",
+      "rows": 45
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+method: poisson_mle
+nb_dispersion: 0.5
+max_iter: 200
+excluded_genes:
+  - PDCD1LG2
+  - CD86
+  - VCAM1
+  - ICAM1
+  - FCER2
+gene_selection:
+  mode: reference_markers
+  exclude_technical_genes: true
+  max_genes: 1500
+  min_expression: 0.00002
+  min_fold_change_vs_median: 3.0
+  preserve_full_clean_scale: true
+reference:
+  path: data/raw/ref.zip
+  format: rds
+  rds_member: mtx.rds
+  # For an h5ad reference, use format: h5ad and one of the representations below.
+  # profiles expects observations = cell types and variables = genes.
+  # single_cell averages per-cell library-size-normalized counts by cell type.
+  h5ad:
+    representation: single_cell
+    cell_type_column: cell_type
+    gene_symbol_column: null
+    counts_layer: null

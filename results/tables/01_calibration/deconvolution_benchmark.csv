@@ -1,0 +1,5 @@
+method,syn_pois_mae,syn_pois_r,syn_nb_shift_mae,syn_nb_shift_r,active_cell_types,mean_nontarget_adt_rho,TC_CD4_vs_CD3,GCBC_vs_CD10,epi_vs_CD324
+nnls,0.0217,0.9324,0.0546,0.7147,13,0.0871,0.123,0.095,0.158
+varw_nnls,0.0222,0.929,0.0246,0.9281,14,0.095,0.077,0.175,0.287
+poisson_mle,0.014,0.9707,0.0256,0.9204,14,0.1091,0.13,0.206,0.265
+nb_mle,0.0154,0.9645,0.0201,0.9505,14,0.0993,0.134,0.214,0.228
