@@ -54,12 +54,12 @@ For a feature vector $\mathbf z_i$, the residual Elastic Net solves
 
 $$
 (\widehat\theta_{0p},\widehat{\boldsymbol\theta}_p)=
-\underset{\theta_0,\boldsymbol\theta}{\mathrm{arg}\,\min}\left\{
+\underset{\theta_0,\boldsymbol\theta}{\mathrm{arg}\,\min}\left[
 \frac{1}{2n}\sum_{i\in\mathcal T}
 \left(r_{ip}-\theta_0-\mathbf z_i^\top\boldsymbol\theta\right)^2
 +\alpha\rho\lVert\boldsymbol\theta\rVert_1
 +\frac{\alpha(1-\rho)}{2}\lVert\boldsymbol\theta\rVert_2^2
-\right\}.
+\right].
 $$
 
 Here $\mathcal T$ contains the $n$ training spots, $\alpha$ controls penalty strength, and $\rho$ balances sparsity ($L_1$) against coefficient shrinkage ($L_2$). The residual intercept is unpenalized. For `M1`, $\mathbf z_i$ contains 2,000 standardized training-fold highly variable genes (HVGs). Final predictions add the residual model to the baseline:
@@ -81,7 +81,7 @@ $$
 k(\mathbf u_i,\mathbf u_j)=\exp\!\left(-\gamma\lVert\mathbf u_i-\mathbf u_j\rVert_2^2\right).
 $$
 
-Larger $\gamma$ makes similarity more local. With $d_u$ joint input dimensions, the candidate values are $\gamma\in\{0.25,1,4\}/d_u$. A [Nyström approximation (Williams & Seeger, 2001)](https://proceedings.neurips.cc/paper/2000/file/19de10adbaa1b2ee13f77f679fa1483a-Paper.pdf) uses 200 training landmarks to produce explicit features $\boldsymbol\phi(\mathbf u_i)$ satisfying $\boldsymbol\phi(\mathbf u_i)^\top\boldsymbol\phi(\mathbf u_j)\approx k(\mathbf u_i,\mathbf u_j)$. Their standardized values replace $\mathbf z_i$ in the same residual Elastic Net above. Thus the nonlinear correction can depend on both RNA state and estimated composition.
+Larger $\gamma$ makes similarity more local. With $d_u$ joint input dimensions, the candidate values are $\gamma\in\lbrace 0.25,1,4\rbrace/d_u$. A [Nyström approximation (Williams & Seeger, 2001)](https://proceedings.neurips.cc/paper/2000/file/19de10adbaa1b2ee13f77f679fa1483a-Paper.pdf) uses 200 training landmarks to produce explicit features $\boldsymbol\phi(\mathbf u_i)$ satisfying $\boldsymbol\phi(\mathbf u_i)^\top\boldsymbol\phi(\mathbf u_j)\approx k(\mathbf u_i,\mathbf u_j)$. Their standardized values replace $\mathbf z_i$ in the same residual Elastic Net above. Thus the nonlinear correction can depend on both RNA state and estimated composition.
 
 Implementation: `KernelElasticNet` in [elastic_net.py](src/iliad/models/elastic_net.py).
 
@@ -90,7 +90,7 @@ Implementation: `KernelElasticNet` in [elastic_net.py](src/iliad/models/elastic_
 `M3` groups training spots into $D=5$ composition niches using KMeans on $\mathbf w_i$. For each niche, $X_d\in\mathbb R_{\geq 0}^{n_d\times G}$ contains 1,500 nonnegative `log1p_cp10k` RNA HVGs. Integrative NMF (iNMF) learns shared programs $W$, niche-specific shifts $V_d$, and spot loadings $H_d$:
 
 $$
-\min_{W,\{V_d,H_d\}\geq 0}\;
+\min_{W,V_d,H_d\geq 0}\;
 \sum_{d=1}^{D}\left\lVert X_d-H_d(W+V_d)\right\rVert_F^2
 +\lambda\sum_{d=1}^{D}\left\lVert H_dV_d\right\rVert_F^2.
 $$
