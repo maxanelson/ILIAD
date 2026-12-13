@@ -16,14 +16,14 @@ The equations below describe the implemented models. Let $i$ index spots, $g$ ge
 Let $x_{ig}$ be a raw RNA marker count and $R_{gk}$ the fixed, independent reference expression for gene $g$ in cell type $k$. We fit nonnegative contributions $\beta_{ik}$ using an additive Poisson model:
 
 $$
-x_{ig}\sim\operatorname{Poisson}(\mu_{ig}),\qquad
+x_{ig}\sim\mathrm{Poisson}(\mu_{ig}),\qquad
 \mu_{ig}=\sum_{k=1}^{K}R_{gk}\beta_{ik},\qquad \beta_{ik}\geq 0.
 $$
 
 Ignoring terms constant in $\beta$, maximum likelihood minimizes
 
 $$
-\widehat{\beta}_i=\underset{\beta_i\geq 0}{\operatorname{argmin}}\;
+\widehat{\beta}_i=\underset{\beta_i\geq 0}{\mathrm{arg}\,\min}\;
 \sum_g\left[\mu_{ig}-x_{ig}\log\mu_{ig}\right].
 $$
 
@@ -54,7 +54,7 @@ For a feature vector $\mathbf z_i$, the residual Elastic Net solves
 
 $$
 (\widehat\theta_{0p},\widehat{\boldsymbol\theta}_p)=
-\underset{\theta_0,\boldsymbol\theta}{\operatorname{argmin}}\left\{
+\underset{\theta_0,\boldsymbol\theta}{\mathrm{arg}\,\min}\left\{
 \frac{1}{2n}\sum_{i\in\mathcal T}
 \left(r_{ip}-\theta_0-\mathbf z_i^\top\boldsymbol\theta\right)^2
 +\alpha\rho\lVert\boldsymbol\theta\rVert_1
@@ -90,7 +90,7 @@ Implementation: `KernelElasticNet` in [elastic_net.py](src/iliad/models/elastic_
 `M3` groups training spots into $D=5$ composition niches using KMeans on $\mathbf w_i$. For each niche, $X_d\in\mathbb R_{\geq 0}^{n_d\times G}$ contains 1,500 nonnegative `log1p_cp10k` RNA HVGs. Integrative NMF (iNMF) learns shared programs $W$, niche-specific shifts $V_d$, and spot loadings $H_d$:
 
 $$
-\underset{W,\{V_d,H_d\}\geq 0}{\operatorname{min}}\;
+\min_{W,\{V_d,H_d\}\geq 0}\;
 \sum_{d=1}^{D}\left\lVert X_d-H_d(W+V_d)\right\rVert_F^2
 +\lambda\sum_{d=1}^{D}\left\lVert H_dV_d\right\rVert_F^2.
 $$
