@@ -151,7 +151,7 @@ python -m unittest discover -s tests -v
 
 All 28 unit tests run on self-contained synthetic fixtures (no raw data required) and verify leakage prevention, deconvolution identifiability, spatial buffer geometry, block-bootstrap confidence intervals, and PLA probe remapping.
 
-### 2. Reproduce All Results End-to-End
+### 2. Run the analysis pipeline
 
 ```sh
 python scripts/01_fetch_and_inspect.py
@@ -164,7 +164,9 @@ python scripts/05_zero_shot_transfer.py --n-bootstrap 2000
 python scripts/06_sanity_checks.py --n-bootstrap 2000 --seed 42
 ```
 
-Deconvolution and Aim 1 scripts use only Spatial-CITE-seq training data and RNA; Sprox-seq protein labels are reserved strictly for zero-shot evaluation in `scripts/05_zero_shot_transfer.py` and `scripts/06_sanity_checks.py`.
+To regenerate [`deconvolution_benchmark.csv`](results/tables/01_calibration/deconvolution_benchmark.csv), run the [calibration notebook](notebooks/01_phase2_5_calibration_verification.ipynb) through Section 2 after RNA harmonization. It compares four estimators on simulated mixtures and eight non-target lineage proteins in Spatial-CITE-seq. The script `03_deconvolve.py` applies the selected estimator to all four sections.
+
+The pipeline uses Sprox-seq RNA for gene matching and mixture estimation. It reserves Sprox-seq protein measurements for evaluation in `scripts/05_zero_shot_transfer.py` and `scripts/06_sanity_checks.py`.
 
 ---
 
@@ -185,10 +187,10 @@ Deconvolution and Aim 1 scripts use only Spatial-CITE-seq training data and RNA;
 | [`scripts/01_fetch_and_inspect.py`](scripts/01_fetch_and_inspect.py) | Inventory GEO archives, spot counts, feature overlap, and target panel. | `--data-dir` (`data/raw`), `--report` (`data/processed/phase1_qc.json`), `--download` (flag) |
 | [`scripts/02_prepare_splits.py`](scripts/02_prepare_splits.py) | Compute Spatial-CITE-seq spot QC, Moran's I, shot-noise ceilings, and 3 spatial CV split manifests. | `--data-dir` (`data/raw`), `--output-dir` (`data/processed`), `--block-size-um`, `--buffer-um`, `--strategy`, `--seed` |
 | [`scripts/02_harmonize_rna.py`](scripts/02_harmonize_rna.py) | Harmonize unambiguous shared RNA genes (`17,597` genes) across Spatial-CITE-seq and Sprox-seq `A1`/`B1`/`D1`. | *(reads paths from `configs/datasets.yaml`)* |
-| [`scripts/03_deconvolve.py`](scripts/03_deconvolve.py) | Benchmark deconvolution estimators and fit reference-based RNA mixture weights for all 4 sections. | `--config` (`configs/deconvolution.yaml`), `--output-dir` (`data/processed/deconvolution`), `--method`, `--nb-dispersion` |
+| [`scripts/03_deconvolve.py`](scripts/03_deconvolve.py) | Fit reference-based RNA mixture weights for all four sections using the selected estimator. | `--config` (`configs/deconvolution.yaml`), `--output-dir` (`data/processed/deconvolution`), `--method`, `--nb-dispersion` |
 | [`scripts/03_baseline_cv.py`](scripts/03_baseline_cv.py) | Evaluate the deconvolution-based `B0` OLS baseline on spatial CV folds. | `--proportions` *(required)*, `--split` (`spatial_cv.json`), `--qc` (`spot_qc.csv`), `--target-transform` (`log1p_cp10k`), `--metrics`, `--predictions` |
 | [`scripts/04_train_phase3_cv.py`](scripts/04_train_phase3_cv.py) | Train and cross-validate `B0`, `M1` (Elastic Net), `M2` (Kernel Elastic Net), and `M3` (iNMF + Elastic Net) across all 3 splits plus cis target-gene ablation. | `--config` (`configs/experiments.yaml`) |
-| [`scripts/05_zero_shot_transfer.py`](scripts/05_zero_shot_transfer.py) | Compute Aim 1 spatial block-bootstrap 95% CIs, fit frozen Aim 1 models on full Spatial-CITE-seq, evaluate zero-shot transfer and PLA proximity on Sprox-seq `A1`/`B1`/`D1`, and render SVG figures. | `--n-bootstrap` (`2000`) |
+| [`scripts/05_zero_shot_transfer.py`](scripts/05_zero_shot_transfer.py) | Fit models on all Spatial-CITE-seq pixels, freeze them, and evaluate transfer and PLA proximity on Sprox-seq `A1`/`B1`/`D1` with spatial block-bootstrap intervals. | `--n-bootstrap` (`2000`) |
 | [`scripts/06_sanity_checks.py`](scripts/06_sanity_checks.py) | Run stronger Aim 1 composition controls (`B0 + RNA PCs`, oracle lineage-ADT baselines), Aim 2 `B0 + RNA PCs` transfer, single-weight baselines, cis-mRNA detection, and PLA pair-share diagnostics. | `--n-bootstrap` (`2000`), `--seed` (`42`), `--out-dir` (`results/tables/04_sanity_checks`) |
 
 ### Core Library (`src/iliad/`)
@@ -216,7 +218,7 @@ Deconvolution and Aim 1 scripts use only Spatial-CITE-seq training data and RNA;
 - `notebooks/` — Executed audit notebooks:
   - [`01_phase2_5_calibration_verification.ipynb`](notebooks/01_phase2_5_calibration_verification.ipynb) — Deconvolution benchmark, target `log1p_cp10k` scaling, noise ceilings, and `B0` verification.
   - [`02_phase3_models_and_ablation.ipynb`](notebooks/02_phase3_models_and_ablation.ipynb) — Aim 1 modeling suite (`B0`, `M1`, `M2`, `M3`), 3-split spatial sensitivity, and cis target-gene ablation.
-  - [`03_phase4_sprox_transfer.ipynb`](notebooks/03_phase4_sprox_transfer.ipynb) — Spatial block-bootstrap 95% CIs, Aim 2 zero-shot Sprox-seq transfer, canonical PLA proximity correlations, and rendered figures.
+  - [`03_phase4_sprox_transfer.ipynb`](notebooks/03_phase4_sprox_transfer.ipynb) — Reads the saved [Aim 1 bootstrap intervals](results/tables/02_aim1_spatial_cite/phase3_bootstrap_ci.csv) and Aim 2 transfer and proximity results by default, and displays the saved SVG figures.
 - `results/` — Tracked summary tables (`results/tables/01_calibration/` through `04_sanity_checks/`), SVG figures (`results/figures/`), [results/README.md](results/README.md), and [results/FINDINGS_AND_OVERVIEW.md](results/FINDINGS_AND_OVERVIEW.md).
 - `run_manifests/` — Provenance manifest (`2026-12-09_19-39-58_sanity_checks.json`) recording input SHA-256 prefixes, parameters, package versions, and outputs for the composition-control sanity checks.
 - `data/processed/` *(generated locally, gitignored)* — Intermediate QC tables, sparse harmonized RNA matrices (`.npz`), deconvolution mixtures, split manifests, and out-of-fold / zero-shot prediction CSVs.
