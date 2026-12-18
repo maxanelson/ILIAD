@@ -2,6 +2,7 @@
 
 ILIAD (*Interpretable LIgand Analysis of Datasets*) evaluates how much signaling-ligand surface protein variation can be recovered from spatial RNA beyond cell-type composition in human tonsil, and whether fitted relationships transfer zero-shot across donors and spatial technologies.
 
+- **[Report tables and reproduction guide](report/README.md)** — Scripts, saved values and LaTeX outputs for Tables 4–7 of the final report.
 - **[results/FINDINGS_AND_OVERVIEW.md](results/FINDINGS_AND_OVERVIEW.md)** — Full methods, summary tables (including 2,000-replicate spatial block-bootstrap 95% CIs and stronger composition controls), vector SVG figures (`results/figures/`), and biological interpretation across Aim 1 and Aim 2.
 - **[PROGRESS.md](PROGRESS.md)** — Chronological technical log of dataset dimensions, gene overlap, deconvolution calibration, spatial splits, and results.
 

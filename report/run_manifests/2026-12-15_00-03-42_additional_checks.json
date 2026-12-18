@@ -1,0 +1,84 @@
+{
+  "run_id": "2026-12-15_00-03-42_additional_checks",
+  "script": "additional_checks.py",
+  "started_at": "2026-12-14T23:59:58-05:00",
+  "finished_at": "2026-12-15T00:03:42-05:00",
+  "duration_seconds": 224.8,
+  "python_version": "3.11.14",
+  "package_versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0"
+  },
+  "seed": 42,
+  "inputs": [
+    {
+      "path": "configs/experiments.yaml",
+      "sha256_short": "d15bfa2e"
+    },
+    {
+      "path": "configs/datasets.yaml",
+      "sha256_short": "a6052c0f"
+    },
+    {
+      "path": "data/raw/GSE304749_RAW.tar",
+      "sha256_short": "25e18f9d"
+    },
+    {
+      "path": "data/processed/spatial_cite/spot_qc.csv",
+      "sha256_short": "e297dbd6"
+    },
+    {
+      "path": "data/processed/rna/spatial_cite_counts.npz",
+      "sha256_short": "e8df0a17"
+    },
+    {
+      "path": "data/processed/deconvolution/spatial_cite_mixtures.csv",
+      "sha256_short": "b92d6710"
+    },
+    {
+      "path": "data/processed/rna/sprox_A1_counts.npz",
+      "sha256_short": "85a97209"
+    },
+    {
+      "path": "data/processed/rna/sprox_B1_counts.npz",
+      "sha256_short": "e7b01b60"
+    },
+    {
+      "path": "data/processed/rna/sprox_D1_counts.npz",
+      "sha256_short": "de6060f7"
+    },
+    {
+      "path": "data/processed/deconvolution/sprox_A1_mixtures.csv",
+      "sha256_short": "7d6a0ede"
+    },
+    {
+      "path": "data/processed/deconvolution/sprox_B1_mixtures.csv",
+      "sha256_short": "0661801d"
+    },
+    {
+      "path": "data/processed/deconvolution/sprox_D1_mixtures.csv",
+      "sha256_short": "26dee412"
+    }
+  ],
+  "cohort_counts": {
+    "training_pixels": 2492,
+    "A1": 3218,
+    "B1": 3204,
+    "D1": 2665
+  },
+  "parameters": {
+    "n_bootstrap": 2000,
+    "n_pcs": 20,
+    "tile_um": 500,
+    "section_grid": "5x5",
+    "rna_scale": "training (fixed)"
+  },
+  "outputs": [
+    "checks/spatial_scale.csv",
+    "checks/fixed_scale_controls.csv"
+  ],
+  "headline_result": "A1 VCAM1 PC20 fixed rho 0.656, M1 minus PC20 -0.040; B1 VCAM1 PC20 fixed rho 0.740, M1 minus PC20 -0.066; D1 VCAM1 PC20 fixed rho 0.807, M1 minus PC20 -0.017",
+  "notes": "Single-weight comparisons are post hoc and descriptive."
+}
